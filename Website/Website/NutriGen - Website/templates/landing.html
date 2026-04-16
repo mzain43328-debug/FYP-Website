@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NutriGen — Smart Meal Planning</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="hero">
+  <nav class="nav container">
+    <div class="brand"><div class="brand-mark">N</div><div><h1>NutriGen</h1><p>Smart meal planning built around preferences, daily habits, and personal goals.</p></div></div>
+    <div class="nav-links"><a href="#features">Features</a><a href="#how">How it Works</a><a href="{{ url_for('login') }}">Log in</a><a href="{{ url_for('signup') }}">Sign up</a></div>
+  </nav>
+  <section class="hero-content container">
+    <div class="hero-copy">
+      <span class="badge">Final Year Project Prototype</span>
+      <h2>Plan meals that fit your goals, preferences, and lifestyle.</h2>
+      <p>NutriGen is a personalized nutrition planning platform developed as a final year project. It brings together dietary goals, food preferences, cultural eating patterns, and selected nutrition indicators to generate practical meal recommendations and progress insights.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('signup') }}">Create account</a><a class="btn btn-secondary" href="{{ url_for('app_home') }}">Open project demo</a></div>
+      <ul class="feature-pills"><li>Personalized plans</li><li>Cuisine-aware meals</li><li>Restriction checks</li><li>Nutritionist booking</li></ul>
+      <p class="muted" style="margin-top:14px;">This system is developed for academic and research purposes and does not replace professional medical advice.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="glass-card dna-card">
+        <div class="dna-svg"><div class="strand strand-a"></div><div class="strand strand-b"></div><div class="crossbars"></div></div>
+        <div class="metric-grid">
+          <div class="card"><span>Focus</span><strong>Smart planning</strong></div>
+          <div class="card"><span>Cuisine-aware</span><strong>4 styles</strong></div>
+          <div class="card"><span>Core modules</span><strong>5 integrated</strong></div>
+          <div class="card"><span>Consultation</span><strong>Nutritionist portal</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</header>
+<main>
+  <section id="features" class="container section">
+    <div class="section-head"><span class="eyebrow">What NutriGen Covers</span><h3>Designed around the way people actually eat</h3><p>The platform brings together meal planning, goal tracking, allergy safety, nutrition dashboards, and culture-aware recommendations in one connected experience.</p></div>
+    <div class="module-grid">
+      <article class="module-card"><div class="icon">🧬</div><h4>Personal profile insights</h4><p>Maps selected nutrition-related indicators to simple, usable dietary guidance.</p></article>
+      <article class="module-card"><div class="icon">🥘</div><h4>Cultural & regional planning</h4><p>Supports Pakistani, South Asian, Mediterranean, and Global meal patterns.</p></article>
+      <article class="module-card"><div class="icon">📈</div><h4>Progress visibility</h4><p>Tracks calorie and protein progress in a clean dashboard format.</p></article>
+    </div>
+  </section>
+  <section id="how" class="section">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">How it Works</span><h3>Simple steps, practical results</h3></div>
+      <div class="grid-3">
+        <div class="module-card"><div class="icon">1</div><h4>Build your profile</h4><p>Choose your goal, preferred cuisine, and any dietary restrictions or sensitivities.</p></div>
+        <div class="module-card"><div class="icon">2</div><h4>Generate your plan</h4><p>NutriGen assembles a meal pattern using goal-based and restriction-aware logic.</p></div>
+        <div class="module-card"><div class="icon">3</div><h4>Track and refine</h4><p>Review progress, use the dashboard, and book a nutritionist session when needed.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="container footer-content"><div><strong>NutriGen</strong><p>Final year project startup-style prototype.</p></div><p>Open the working demo from the project app page.</p></div></footer>
+</body></html>

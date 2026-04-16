@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NutriGen — My Nutrition Dashboard</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="hero" style="padding-bottom:22px;">
+  <nav class="nav container">
+    <div class="brand"><div class="brand-mark">N</div><div><h1>My Nutrition Dashboard</h1><p>Your meals, progress, and nutrition support in one place.</p></div></div>
+    <div class="nav-links"><a href="{{ url_for('home') }}">Home</a><a href="#modules">Modules</a><a href="#studio">Workspace</a><a href="#nutritionists">Nutritionists</a></div>
+  </nav>
+</header>
+<main>
+  <section id="modules" class="container section" style="padding-top:24px;">
+    <div class="section-head"><span class="eyebrow">Inside NutriGen</span><h3>Your personalized nutrition workspace</h3><p>Create your profile, generate meals, track daily intake, and review progress in one place.</p></div>
+    <div class="module-grid">
+      <article class="module-card"><div class="icon">🧬</div><h4>Profile Interpretation</h4><p>Turns selected nutrition-related indicators into practical food guidance and planning constraints.</p></article>
+      <article class="module-card"><div class="icon">🌍</div><h4>Cuisine-Aware Planning</h4><p>Switch between Pakistani, South Asian, Mediterranean, and Global meal styles without breaking nutrition goals.</p></article>
+      <article class="module-card"><div class="icon">📊</div><h4>Progress & Review</h4><p>Track intake, review dashboard cards, and book support through the nutritionist portal.</p></article>
+    </div>
+  </section>
+
+  <section id="studio" class="section section-alt">
+    <div class="container">
+      <div class="section-head" style="max-width:760px;"><span class="eyebrow">Your Planning Workspace</span><h3>Everything you need to manage your nutrition journey</h3><p>Create your profile, generate meals, monitor progress, check restrictions, and book expert support when needed.</p></div>
+      <div class="studio-grid">
+        <div class="panel">
+          <div class="tab-nav">
+            <button class="tab-btn active" data-tab="genetic">1. Profile</button>
+            <button class="tab-btn" data-tab="meal">2. Meal Plan</button>
+            <button class="tab-btn" data-tab="goal">3. Progress</button>
+            <button class="tab-btn" data-tab="allergy">4. Restrictions</button>
+            <button class="tab-btn" data-tab="dashboard">5. Dashboard</button>
+          </div>
+          <div class="sidebar-tip"><strong>Demo flow</strong><p>For your defense, start at Profile → Meal Plan → Progress → Restrictions → Dashboard → Nutritionists.</p></div>
+        </div>
+        <div class="panel">
+          <section class="tab-pane active" id="tab-genetic">
+            <div class="section-head" style="margin-bottom:16px;"><span class="eyebrow">Profile</span><h3>Set up your nutrition profile</h3><p>Create a working profile using goal, cuisine, restrictions, and selected nutrition indicators.</p></div>
+            <form id="geneticForm" class="app-form" enctype="multipart/form-data">
+              <div class="grid-2">
+                <label><span>Full Name</span><input type="text" name="name" placeholder="e.g., Amna Mastoor" required></label>
+                <label><span>Primary Goal</span><select name="goal"><option value="maintenance">Maintain health</option><option value="weight_loss">Reduce weight</option><option value="muscle_gain">Build lean mass</option></select></label>
+              </div>
+              <div class="grid-2">
+                <label><span>Diet Preference</span><select name="diet"><option value="balanced">Balanced</option><option value="high_protein">High protein</option><option value="vegetarian">Vegetarian</option></select></label>
+                <label><span>Preferred Cuisine</span><select name="cuisine"><option value="Pakistani">Pakistani</option><option value="South Asian">South Asian</option><option value="Mediterranean">Mediterranean</option><option value="Global">Global</option></select></label>
+              </div>
+              <label><span>Restrictions</span><input type="text" name="allergies" placeholder="e.g., dairy, gluten, caffeine"></label>
+              <label><span>Upload profile notes / report (txt / csv demo)</span><input type="file" name="geneticFile" accept=".txt,.csv,.log,.md"></label>
+              <div class="marker-group">
+                <span class="label-title">Nutrition indicators</span>
+                <div class="marker-grid">
+                  <label><input type="checkbox" name="markers" value="lactose_intolerance"> Lactose sensitivity</label>
+                  <label><input type="checkbox" name="markers" value="caffeine_sensitivity"> Caffeine sensitivity</label>
+                  <label><input type="checkbox" name="markers" value="gluten_sensitivity"> Gluten sensitivity</label>
+                  <label><input type="checkbox" name="markers" value="low_iron_absorption"> Lower iron absorption</label>
+                  <label><input type="checkbox" name="markers" value="vitamin_d_need"> Vitamin D support</label>
+                  <label><input type="checkbox" name="markers" value="omega3_need"> Omega‑3 support</label>
+                  <label><input type="checkbox" name="markers" value="sodium_sensitivity"> Sodium sensitivity</label>
+                  <label><input type="checkbox" name="markers" value="insulin_resistance_risk"> Glycemic balance risk</label>
+                </div>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Analyze profile</button><button class="btn btn-secondary" type="button" id="sampleBtn">Load sample</button></div>
+            </form>
+            <div id="geneticResults" class="results-zone hidden"></div>
+          </section>
+
+          <section class="tab-pane" id="tab-meal">
+            <div class="section-head" style="margin-bottom:16px;"><span class="eyebrow">Meal plan</span><h3>Generate a 3-day personalized plan</h3><p>Recommendations adapt to goal, preferred cuisine, and restrictions.</p></div>
+            <div class="actions-row"><button class="btn btn-primary" id="generatePlanBtn">Generate plan</button><button class="btn btn-secondary" id="exportPdfBtn">Export PDF</button></div>
+            <div id="mealPlanWrap" class="results-zone"></div>
+          </section>
+
+          <section class="tab-pane" id="tab-goal">
+            <div class="section-head" style="margin-bottom:16px;"><span class="eyebrow">Progress</span><h3>Track intake against your daily target</h3><p>Enter foods consumed today to compare your intake with goal-based calorie and protein targets.</p></div>
+            <div class="grid-2">
+              <label><span>Foods consumed today (one per line)</span><textarea id="foodLogInput" rows="10" placeholder="Example:\nOatmeal with Chia & Berries\nChicken Karahi with Chapati\nRoasted Chana Mix"></textarea></label>
+              <div class="goal-side-card"><h4>Current profile</h4><p id="goalSummaryText">Analyze a profile first to see personalized targets here.</p><button class="btn btn-primary" id="trackGoalsBtn">Check progress</button></div>
+            </div>
+            <div id="goalResults" class="results-zone"></div>
+          </section>
+
+          <section class="tab-pane" id="tab-allergy">
+            <div class="section-head" style="margin-bottom:16px;"><span class="eyebrow">Restriction check</span><h3>Validate whether a meal fits the profile</h3><p>Use a generated meal name to test whether it appears compatible with entered restrictions.</p></div>
+            <div class="grid-2">
+              <label><span>Restrictions</span><input type="text" id="allergyInput" placeholder="e.g., dairy, gluten"></label>
+              <label><span>Meal to validate</span><input type="text" id="allergyMealInput" placeholder="e.g., Paneer Tikka with Mixed Greens"></label>
+            </div>
+            <div class="actions-row"><button class="btn btn-primary" id="allergyCheckBtn">Run check</button></div>
+            <div id="allergyResults" class="results-zone"></div>
+          </section>
+
+          <section class="tab-pane" id="tab-dashboard">
+            <div class="section-head" style="margin-bottom:16px;"><span class="eyebrow">Dashboard</span><h3>Review your daily summary</h3><p>An executive-style view of adherence, target progress, and preventive observations.</p></div>
+            <div class="actions-row"><button class="btn btn-primary" id="dashboardBtn">Refresh dashboard</button></div>
+            <div id="dashboardWrap" class="dashboard-grid results-zone"></div>
+            <div class="chart-grid" style="margin-top:20px;grid-template-columns:repeat(2,1fr);">
+              <div class="dashboard-card"><h4>Calorie Progress</h4><canvas id="calorieChart"></canvas></div>
+              <div class="dashboard-card"><h4>Protein Progress</h4><canvas id="proteinChart"></canvas></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nutritionists" class="container section">
+    <div class="section-head"><span class="eyebrow">Nutritionist Portal</span><h3>Meet the support panel</h3><p>Browse specialist profiles, compare reviews, and submit a consultation request from inside the product workspace.</p></div>
+    <div id="nutritionistGrid" class="nutritionist-grid"></div>
+    <div class="booking-panel panel">
+      <div class="section-head" style="margin-bottom:14px;"><span class="eyebrow">Book a consultation</span><h3>Request an appointment</h3></div>
+      <div class="grid-3">
+        <label><span>Your name</span><input type="text" id="bookingName" placeholder="e.g., Amna Mastoor"></label>
+        <label><span>Nutritionist</span><select id="nutritionistSelect"></select></label>
+        <label><span>Preferred slot</span><select id="slotSelect"></select></label>
+      </div>
+      <div class="actions-row"><button class="btn btn-primary" id="bookNutritionistBtn">Submit request</button></div>
+      <div id="bookingResult" class="results-zone"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="container footer-content"><div><strong>NutriGen</strong><p>Smart meal planning for everyday life — final year project prototype.</p></div><p>Built as a startup-style academic demo with integrated modules.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
